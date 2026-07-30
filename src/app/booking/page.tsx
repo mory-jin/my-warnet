@@ -17,7 +17,7 @@ export default function BookingPage() {
       gallery: ["/1.png", "/2.png", "/3.png", "/4.png"],
     },
     {
-      name: "Sky Moon Net - Sektor B",
+      name: "Sky Moon Net Sektor B - Dauhwaru",
       address: "Jl. Pulau Bintan No.4, Dauhwaru, Kec. Negara, Kabupaten Jembrana, Bali 82218",
       lat: -8.355111, 
       lng: 114.625444, 
