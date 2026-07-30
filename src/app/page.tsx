@@ -23,7 +23,7 @@ export default function Home() {
   // Handler Navigasi ke Halaman Lokasi (/lokasi)
   const handleGoToLocation = (e?: MouseEvent<HTMLElement>): void => {
     if (e) e.preventDefault();
-    router.push('/lokasi');
+    router.push('/location');
   };
 
   // Handler Navigasi ke Halaman Booking Discord (/booking)

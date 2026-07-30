@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-export default function BookingPage() {
+export default function LokasiPage() {
   const router = useRouter();
 
   // Data 2 Pilihan Cabang Sky Moon Net lengkap dengan galeri masing-masing
