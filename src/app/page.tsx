@@ -197,7 +197,7 @@ export default function Home() {
                   { label: 'Spesifikasi', val: 'RTX Series', hasAsterisk: false },
                   { label: 'Koneksi Internet', val: '500 Mbps', hasAsterisk: true },
                   { label: 'Jam Operasional', val: '24/7 ', hasAsterisk: false },
-                  { label: 'Sistem Billing', val: 'CCBoot Fast', hasAsterisk: false },
+                  { label: 'Sistem', val: 'CCBoot Fast', hasAsterisk: false },
                 ].map((stat, i) => (
                   <div key={i} className="text-center group">
                     <div className="text-2xl md:text-3xl font-black text-white inline-flex items-center justify-center group-hover:text-cyan-300 transition-colors duration-300">
