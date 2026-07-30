@@ -1,20 +1,38 @@
 'use client';
 
-import { MouseEvent } from 'react';
+import { useState, MouseEvent } from 'react';
 import { useRouter } from 'next/navigation';
 
 export default function PricingPage() {
   const router = useRouter();
+
+  // State untuk toggle status Weekday / Weekend
+  const [isWeekend, setIsWeekend] = useState<boolean>(false);
 
   const handleBack = (e: MouseEvent<HTMLButtonElement>): void => {
     e.preventDefault();
     router.back();
   };
 
+  // Data Paket Waktu
+  const weekdayPackages = [
+    { title: 'Paket Pagi Hemat', price: '25K', time: '07.00 - 11.00', duration: '4 Jam', desc: 'Gas gaming pagi biar mood naik seharian!', highlight: true },
+    { title: 'Paket Siang Santai', price: '30K', time: '11.00 - 16.00', duration: '5 Jam', desc: 'Istirahat siang makin seru sambil mabar.', highlight: true },
+    { title: 'Paket Malam Gaming', price: '50K', time: '22.00 - 06.00', duration: '8 Jam', desc: 'Puas begadang tanpa perlu risau kuota waktu 🔥', highlight: true },
+  ];
+
+  const weekendPackages = [
+    { title: 'Paket Pagi Weekend', price: '30K', time: '07.00 - 11.00', duration: '4 Jam', desc: 'Weekend pagi push rank makin maksimal!', highlight: true },
+    { title: 'Paket Siang Weekend', price: '35K', time: '11.00 - 16.00', duration: '5 Jam', desc: 'Mabar liburan akhir pekan bareng teman-teman!', highlight: true },
+    { title: 'Paket Malam Weekend', price: '55K', time: '22.00 - 06.00', duration: '8 Jam', desc: 'Marathon gaming weekend tanpa batas 🔥', highlight: true },
+  ];
+
+  const activePackages = isWeekend ? weekendPackages : weekdayPackages;
+
   return (
     <section className="min-h-screen py-20 px-4 bg-[#050b14] text-white relative overflow-hidden font-sans selection:bg-cyan-500/30 selection:text-cyan-100">
       
-      {/* Background Glows dengan efek lebih halus dan mix-blend-screen */}
+      {/* Background Glows */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-[#0221d1]/15 rounded-full blur-[120px] mix-blend-screen animate-pulse duration-[3000ms]" />
         <div className="absolute top-[40%] right-[-10%] w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[120px] mix-blend-screen animate-pulse duration-[4000ms] delay-700" />
@@ -37,7 +55,7 @@ export default function PricingPage() {
         </div>
 
         {/* HEADER */}
-        <div className="text-center max-w-3xl mx-auto mb-20">
+        <div className="text-center max-w-3xl mx-auto mb-16">
           <span className="inline-block px-4 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-bold uppercase tracking-widest mb-5 drop-shadow-[0_0_8px_rgba(34,211,238,0.4)]">
             PRICING LIST
           </span>
@@ -51,19 +69,45 @@ export default function PricingPage() {
           </p>
         </div>
 
-        {/* PAKET WAKTU / HAPPY HOURS */}
+        {/* PAKET WAKTU MAIN */}
         <div className="mb-24">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8">
             <h2 className="text-2xl md:text-3xl font-bold text-white">Paket Waktu Main</h2>
             <p className="text-neutral-400 text-sm mt-2">Main lebih lama dengan tarif per-jam lebih hemat</p>
           </div>
 
+          {/* TOGGLE SWITCHER WEEKDAY / WEEKEND */}
+          <div className="flex justify-center mb-12">
+            <div className="bg-[#010914] p-1.5 rounded-2xl border border-white/10 backdrop-blur-xl inline-flex items-center gap-2 shadow-xl">
+              <button
+                type="button"
+                onClick={() => setIsWeekend(false)}
+                className={`px-6 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 ease-out ${
+                  !isWeekend
+                    ? 'bg-gradient-to-r from-[#0221d1] to-blue-600 text-white shadow-[0_0_20px_rgba(2,33,209,0.5)]'
+                    : 'text-neutral-400 hover:text-white hover:bg-white/[0.04]'
+                }`}
+              >
+                🗓️ Weekday (Sen - Jum)
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsWeekend(true)}
+                className={`px-6 py-2.5 rounded-xl font-bold text-sm transition-all duration-300 ease-out ${
+                  isWeekend
+                    ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-[0_0_20px_rgba(34,211,238,0.5)]'
+                    : 'text-neutral-400 hover:text-white hover:bg-white/[0.04]'
+                }`}
+              >
+                🔥 Weekend (Sab - Ming)
+              </button>
+            </div>
+          </div>
+
+          {/* GRID CARD PAKET */}
           <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-            {[
-              { title: 'Paket Pagi Hemat', price: '20K', time: '07.00 - 11.00', duration: '4 Jam', desc: 'Gas gaming pagi biar mood naik seharian!', highlight: true },
-              { title: 'Paket Siang Santai', price: '28K', time: '11.00 - 16.00', duration: '5 Jam', desc: 'Istirahat siang makin seru sambil mabar.', highlight: false },
-              { title: 'Paket Malam Gaming', price: '48K', time: '22.00 - 06.00', duration: '8 Jam', desc: 'Puas begadang tanpa perlu risau kuota waktu 🔥', highlight: false }
-            ].map((p, i) => (
+            {activePackages.map((p, i) => (
               <div
                 key={i}
                 className={`relative rounded-3xl p-8 lg:p-10 border backdrop-blur-xl transition-all duration-500 ease-out hover:-translate-y-2 flex flex-col justify-between ${
@@ -74,7 +118,7 @@ export default function PricingPage() {
               >
                 {p.highlight && (
                   <span className="absolute -top-3.5 right-8 bg-gradient-to-r from-cyan-400 to-[#0221d1] text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-[0_0_20px_rgba(34,211,238,0.4)] border border-cyan-300/30">
-                    BEST DEAL
+                    {isWeekend ? 'WEEKEND DEAL' : 'BEST DEAL'}
                   </span>
                 )}
 
@@ -105,11 +149,37 @@ export default function PricingPage() {
                   </ul>
                 </div>
 
-                <div className={`w-full py-3 px-4 rounded-xl text-center text-xs font-bold tracking-wide transition-colors ${p.highlight ? 'bg-[#0221d1]/20 text-cyan-300 border border-[#0221d1]/30' : 'bg-white/[0.03] text-neutral-400 border border-white/5'}`}>
-                  Berlaku Setiap Hari
+                <div className={`w-full py-3 px-4 rounded-xl text-center text-xs font-bold tracking-wide transition-colors ${
+                  isWeekend 
+                    ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/30' 
+                    : 'bg-[#0221d1]/20 text-cyan-300 border border-[#0221d1]/30'
+                }`}>
+                  {isWeekend ? 'Berlaku Sabtu & Minggu (Tidak berlaku Tgl Merah)' : 'Berlaku Senin - Jumat'}
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+
+        {/* SECTION HARGA REGULER (NON-MEMBER) */}
+        <div className="mb-16">
+          <div className="bg-white/[0.02] backdrop-blur-3xl border border-white/[0.05] hover:border-white/10 rounded-[2rem] p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl relative overflow-hidden">
+            <div className="space-y-2 text-center md:text-left">
+              <span className="text-[11px] font-bold uppercase tracking-widest text-neutral-400 bg-white/5 px-3 py-1 rounded-md border border-white/10">
+                Non-Member Rate
+              </span>
+              <h3 className="text-2xl font-extrabold text-white">Tarif Reguler / Personal</h3>
+              <p className="text-sm text-neutral-400 max-w-xl">
+                Berlaku untuk pengunjung umum tanpa akun member. Bebas main kapan saja tanpa syarat pendaftaran.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-4 bg-black/40 px-8 py-5 rounded-2xl border border-white/[0.05] shrink-0">
+              <div className="text-center md:text-right">
+                <div className="text-3xl font-black text-white">10K</div>
+                <div className="text-xs text-neutral-400 font-medium">per jam</div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -117,21 +187,20 @@ export default function PricingPage() {
         <div className="mb-24">
           <div className="text-center mb-12">
             <h2 className="text-2xl md:text-3xl font-bold text-white">Paket Member Spesial</h2>
-            <p className="text-neutral-400 text-sm mt-2">Gunakan akun member untuk potongan tarif permanen</p>
+            <p className="text-neutral-400 text-sm mt-2">Gunakan akun member untuk potongan tarif permanen & fleksibel</p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-3 gap-6 lg:gap-8">
             {[
-              { title: 'Member Regular', price: '8K', unit: '/ jam', perHour: 'Normal 10K / jam', discount: 'Diskon 2K / jam', popular: true },
-              { title: 'Member 1.5 Jam', price: '12K', unit: '/ paket', perHour: 'Tarif flat 8K / jam', discount: 'Hemat waktu singkat', popular: false },
-              { title: 'Member 6 Jam', price: '45K', unit: '/ paket', perHour: 'Rata-rata 7.5K / jam', discount: 'Hemat 2.5K / jam', popular: true },
-              { title: 'Member 10 Jam', price: '70K', unit: '/ paket', perHour: 'Rata-rata 7K / jam', discount: 'Hemat 3K / jam', popular: false }
+              { title: 'Member Regular', price: '8K', unit: '/ jam', perHour: 'Normal 10K / jam', discount: 'Diskon 2K / jam', popular: true, desc: 'Solusi paling fleksibel untuk main per-jam lebih murah.' },
+              { title: 'Member 6 Jam', price: '45K', unit: '/ paket', perHour: 'Rata-rata 7.5K / jam', discount: 'Hemat 2.5K / jam', popular: true, desc: 'Cocok buat kamu yang pengen mabar panjang seharian.' },
+              { title: 'Member 10 Jam', price: '70K', unit: '/ paket', perHour: 'Rata-rata 7K / jam', discount: 'Hemat 3K / jam', popular: false, desc: 'Opsi paling hemat buat simpan saldo jam bermain.' }
             ].map((m, i) => (
               <div
                 key={i}
                 className={`relative rounded-3xl p-6 lg:p-8 border backdrop-blur-xl transition-all duration-500 ease-out hover:-translate-y-2 flex flex-col justify-between ${
                   m.popular
-                    ? 'border-[#0221d1]/50 bg-gradient-to-b from-[#0221d1]/10 to-transparent shadow-[0_15px_30px_-15px_rgba(2,33,209,0.3)]'
+                    ? 'border-[#0221d1]/50 bg-gradient-to-b from-[#0221d1]/10 via-[#010914] to-[#010914] shadow-[0_15px_30px_-15px_rgba(2,33,209,0.3)]'
                     : 'border-white/[0.05] bg-white/[0.02] hover:border-white/10 hover:bg-white/[0.04]'
                 }`}
               >
@@ -142,7 +211,8 @@ export default function PricingPage() {
                 )}
 
                 <div>
-                  <h3 className="text-lg font-bold text-neutral-200 mb-3">{m.title}</h3>
+                  <h3 className="text-xl font-bold text-neutral-100 mb-2">{m.title}</h3>
+                  <p className="text-xs text-neutral-400 mb-6 leading-relaxed">{m.desc}</p>
 
                   <div className="flex items-baseline gap-1 mb-6">
                     <span className="text-4xl font-black text-white">{m.price}</span>
@@ -161,8 +231,8 @@ export default function PricingPage() {
                   </div>
                 </div>
 
-                <div className="text-center text-[11px] font-medium text-neutral-500">
-                  *Pendaftaran member awal 3K
+                <div className="text-center text-[11px] font-medium text-neutral-500 border-t border-white/[0.05] pt-4">
+                  *Biaya pendaftaran awal member 3K (1x saja)
                 </div>
               </div>
             ))}
@@ -171,7 +241,6 @@ export default function PricingPage() {
 
         {/* CTA (DISCORD) */}
         <div className="bg-white/[0.02] backdrop-blur-3xl border border-white/[0.05] rounded-[2rem] p-8 md:p-14 text-center max-w-4xl mx-auto relative overflow-hidden shadow-2xl">
-          {/* Subtle Discord Color Glow */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full max-w-lg bg-[#5865F2]/10 blur-[100px] pointer-events-none rounded-full" />
           
           <div className="relative z-10">

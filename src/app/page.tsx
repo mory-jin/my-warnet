@@ -6,13 +6,12 @@ import { useRouter } from 'next/navigation';
 export default function Home() {
   const router = useRouter();
   const [mounted, setMounted] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Handler untuk Smooth Scrolling Navbar
+  // Handler Smooth Scrolling Navbar
   const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
     const element = document.getElementById(targetId);
@@ -21,15 +20,16 @@ export default function Home() {
     }
   };
 
-  // Handler diperbarui: Langsung arahkan ke Discord
-  const handleStartPlaying = (e?: MouseEvent<HTMLElement>): void => {
+  // Handler Navigasi ke Halaman Lokasi (/lokasi)
+  const handleGoToLocation = (e?: MouseEvent<HTMLElement>): void => {
     if (e) e.preventDefault();
-    setIsLoading(true);
+    router.push('/lokasi');
+  };
 
-    setTimeout(() => {
-      setIsLoading(false);
-      router.push('/booking');
-    }, 400); // Waktu loading disesuaikan agar lebih responsif
+  // Handler Navigasi ke Halaman Booking Discord (/booking)
+  const handleGoToBooking = (e?: MouseEvent<HTMLElement>): void => {
+    if (e) e.preventDefault();
+    router.push('/booking');
   };
 
   const handleViewPackages = (e?: MouseEvent<HTMLElement>): void => {
@@ -43,7 +43,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#050b14] text-white selection:bg-cyan-500/30 selection:text-cyan-100 relative overflow-x-hidden font-sans">
       
-      {/* Background Glows dengan efek lebih halus */}
+      {/* Background Glows */}
       <div className="fixed inset-0 z-0 pointer-events-none">
         <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-[#0221d1]/15 rounded-full blur-[120px] mix-blend-screen animate-pulse duration-[3000ms]" />
         <div className="absolute top-[40%] right-[-10%] w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[120px] mix-blend-screen animate-pulse duration-[4000ms] delay-700" />
@@ -109,9 +109,8 @@ export default function Home() {
           </nav>
 
           <button
-            onClick={handleStartPlaying}
-            disabled={isLoading}
-            className="px-6 py-2.5 bg-gradient-to-r from-[#0221d1] to-blue-600 hover:from-blue-600 hover:to-[#0221d1] text-white font-semibold rounded-xl text-sm transition-all duration-500 ease-out shadow-[0_0_20px_rgba(2,33,209,0.3)] hover:shadow-[0_0_30px_rgba(2,33,209,0.5)] hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0"
+            onClick={handleGoToBooking}
+            className="px-6 py-2.5 bg-gradient-to-r from-[#0221d1] to-blue-600 hover:from-blue-600 hover:to-[#0221d1] text-white font-semibold rounded-xl text-sm transition-all duration-500 ease-out shadow-[0_0_20px_rgba(2,33,209,0.3)] hover:shadow-[0_0_30px_rgba(2,33,209,0.5)] hover:-translate-y-0.5"
           >
             Booking Now
           </button>
@@ -161,32 +160,36 @@ export default function Home() {
             </p>
 
             {/* CTA Buttons */}
-            <div className={`flex flex-col sm:flex-row gap-5 justify-center items-center pt-6 transition-all duration-1000 ease-out delay-700 ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
-              <button
-                onClick={handleStartPlaying}
-                disabled={isLoading}
-                className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-[#0221d1] to-blue-600 hover:from-blue-600 hover:to-[#0221d1] rounded-2xl font-bold text-white transform hover:-translate-y-1 transition-all duration-300 ease-out shadow-[0_10px_40px_-10px_rgba(2,33,209,0.8)] flex items-center justify-center gap-3 group disabled:opacity-50 disabled:hover:translate-y-0"
-              >
-                {isLoading ? (
-                  <>
-                    <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    Mengarahkan...
-                  </>
-                ) : (
-                  <>
-                    Lihat Lokasi
-                    <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                  </>
-                )}
-              </button>
-
+            <div className={`flex flex-col sm:flex-row gap-4 justify-center items-center pt-6 transition-all duration-1000 ease-out delay-700 ${mounted ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+              
+              {/* 1. Tombol Cek Paket Harga */}
               <button
                 onClick={handleViewPackages}
                 className="w-full sm:w-auto px-8 py-4 bg-white/[0.03] hover:bg-white/[0.08] backdrop-blur-md border border-white/10 rounded-2xl font-bold text-neutral-200 transition-all duration-300 ease-out hover:-translate-y-1 flex items-center justify-center gap-2"
               >
                 Cek Paket Harga
+              </button>
+
+              {/* 2. Tombol Booking -> Mengarahkan ke /booking */}
+              <button
+                onClick={handleGoToBooking}
+                className="w-full sm:w-auto px-8 py-4 bg-[#5865F2] hover:bg-[#4752C4] rounded-2xl font-bold text-white transform hover:-translate-y-1 transition-all duration-300 ease-out shadow-[0_10px_30px_-10px_rgba(88,101,242,0.6)] flex items-center justify-center gap-2 group"
+              >
+                <svg className="w-5 h-5 fill-current group-hover:scale-110 transition-transform duration-300" viewBox="0 0 24 24">
+                  <path d="M20.317 4.369a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.211.375-.444.864-.608 1.249a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.249.077.077 0 00-.079-.037 19.736 19.736 0 00-4.885 1.515.07.07 0 00-.032.027C.533 9.045-.32 13.58.099 18.057a.082.082 0 00.031.056 19.9 19.9 0 006.012 3.03.077.077 0 00.084-.027c.462-.63.873-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.201 13.201 0 01-1.872-.9.077.077 0 01-.008-.127c.126-.095.252-.194.372-.291a.074.074 0 01.077-.01c3.927 1.793 8.18 1.793 12.061 0a.073.073 0 01.078.009c.12.098.246.197.372.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.899.077.077 0 00-.04.107c.36.698.772 1.364 1.225 1.994a.076.076 0 00.084.028 19.86 19.86 0 006.012-3.03.077.077 0 00.032-.055c.5-5.177-.838-9.673-3.548-13.66a.061.061 0 00-.031-.028zM8.02 15.331c-1.183 0-2.156-1.085-2.156-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.175 1.095 2.156 2.418 0 1.334-.955 2.419-2.156 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.418 2.157-2.418 1.21 0 2.175 1.095 2.156 2.418 0 1.334-.946 2.419-2.156 2.419z"/>
+                </svg>
+                Booking
+              </button>
+
+              {/* 3. Tombol Lihat Lokasi */}
+              <button
+                onClick={handleGoToLocation}
+                className="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-[#0221d1] to-blue-600 hover:from-blue-600 hover:to-[#0221d1] rounded-2xl font-bold text-white transform hover:-translate-y-1 transition-all duration-300 ease-out shadow-[0_10px_40px_-10px_rgba(2,33,209,0.8)] flex items-center justify-center gap-3 group"
+              >
+                Lihat Lokasi
+                <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
               </button>
             </div>
 
@@ -329,14 +332,15 @@ export default function Home() {
               ))}
             </div>
 
+            {/* Tombol Diperbesar & Dipercantik */}
             <div className="mt-16 text-center">
               <button
                 onClick={() => router.push('/pricing')}
-                className="inline-flex items-center gap-2 text-sm font-semibold text-cyan-400 hover:text-cyan-300 transition-all duration-300 group"
+                className="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 hover:border-cyan-400 text-base font-bold text-cyan-300 hover:text-white transition-all duration-300 shadow-[0_0_20px_rgba(34,211,238,0.15)] hover:shadow-[0_0_35px_rgba(34,211,238,0.35)] hover:-translate-y-1 group"
               >
-                Lihat Rincian Seluruh Paket
-                <div className="w-6 h-6 rounded-full bg-cyan-500/10 flex items-center justify-center group-hover:bg-cyan-500/20 group-hover:translate-x-1 transition-all">
-                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <span>Lihat Rincian Seluruh Paket</span>
+                <div className="w-8 h-8 rounded-xl bg-cyan-400/20 flex items-center justify-center group-hover:bg-cyan-400 group-hover:text-black transition-all duration-300">
+                  <svg className="w-4 h-4 text-cyan-300 group-hover:text-black transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
                   </svg>
                 </div>
@@ -348,7 +352,6 @@ export default function Home() {
         {/* Contact / Locations Section */}
         <section id="contact" className="py-24 px-4 max-w-7xl mx-auto">
           <div className="bg-white/[0.02] backdrop-blur-3xl border border-white/[0.05] rounded-[2rem] p-6 sm:p-12 lg:p-16 relative overflow-hidden shadow-2xl">
-            {/* Dekorasi Card Location */}
             <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
             
             <div className="relative z-10 space-y-12">
@@ -371,7 +374,7 @@ export default function Home() {
                 
                 {/* Cabang 1 */}
                 <div
-                  onClick={handleStartPlaying}
+                  onClick={handleGoToLocation}
                   className="p-5 sm:p-6 rounded-3xl bg-black/40 border border-white/[0.05] hover:border-[#0221d1]/50 transition-all duration-500 ease-out cursor-pointer group flex flex-col justify-between hover:shadow-[0_15px_40px_-15px_rgba(2,33,209,0.3)] hover:-translate-y-1.5"
                 >
                   <div>
@@ -401,7 +404,7 @@ export default function Home() {
                   </div>
 
                   <div className="text-xs text-cyan-400 font-bold mt-8 pt-5 border-t border-white/[0.05] flex items-center justify-between group-hover:text-cyan-300 transition-colors">
-                    <span>Cek Detail & Booking</span>
+                    <span>Lihat Peta & Rute</span>
                     <div className="w-8 h-8 rounded-full bg-cyan-500/10 flex items-center justify-center group-hover:bg-cyan-500/20 group-hover:translate-x-2 transition-all duration-300">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -412,7 +415,7 @@ export default function Home() {
 
                 {/* Cabang 2 */}
                 <div
-                  onClick={handleStartPlaying}
+                  onClick={handleGoToLocation}
                   className="p-5 sm:p-6 rounded-3xl bg-black/40 border border-white/[0.05] hover:border-cyan-500/50 transition-all duration-500 ease-out cursor-pointer group flex flex-col justify-between hover:shadow-[0_15px_40px_-15px_rgba(34,211,238,0.2)] hover:-translate-y-1.5"
                 >
                   <div>
@@ -442,7 +445,7 @@ export default function Home() {
                   </div>
 
                   <div className="text-xs text-cyan-400 font-bold mt-8 pt-5 border-t border-white/[0.05] flex items-center justify-between group-hover:text-cyan-300 transition-colors">
-                    <span>Cek Detail & Booking</span>
+                    <span>Lihat Peta & Rute</span>
                     <div className="w-8 h-8 rounded-full bg-cyan-500/10 flex items-center justify-center group-hover:bg-cyan-500/20 group-hover:translate-x-2 transition-all duration-300">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -469,49 +472,146 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Footer */}
-        <footer className="border-t border-white/[0.05] bg-[#02050a] py-12 px-4 relative z-10">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3">
-              <span className="font-bold text-lg tracking-wider text-white">
-                Sky Moon <span className="text-cyan-400 drop-shadow-[0_0_8px_rgba(34,211,238,0.4)]">Net</span>
-              </span>
+        {/* Footer Modern & Esports Menu Hub */}
+        <footer className="border-t border-white/[0.08] bg-[#02050a] pt-16 pb-12 px-4 relative z-10">
+          <div className="max-w-7xl mx-auto">
+            
+            {/* Top Grid: Branding + Sitemap Navigation */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-white/[0.05]">
+              
+              {/* Col 1 & 2: Branding & Gaming Quote */}
+              <div className="lg:col-span-2 space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-[#0221d1] to-cyan-400 p-[1px]">
+                    <div className="w-full h-full bg-[#010914] rounded-[11px] flex items-center justify-center p-1.5">
+                      <img src="/LOGO2.png" alt="Sky Moon Net" className="w-full h-full object-contain" />
+                    </div>
+                  </div>
+                  <span className="font-bold text-xl tracking-wider text-white">
+                    Sky Moon <span className="text-cyan-400">Net</span>
+                  </span>
+                </div>
+                
+                <p className="text-neutral-400 text-sm leading-relaxed max-w-sm">
+                  Pusat rental PC Gaming & Esports Arena nomor #1 di Jembrana, Bali. Menghadirkan performa maksimal untuk jiwa kompetitifmu.
+                </p>
+
+                {/* Gaming Tagline */}
+                <div className="pt-2">
+                  <p className="text-xs italic text-cyan-400/80 font-medium tracking-wide">
+                    "Play Hard, Victory Waiting. No Lag, Pure Skill."
+                  </p>
+                </div>
+              </div>
+
+              {/* Col 3: Navigasi Menu */}
+              <div>
+                <h4 className="text-white font-bold text-sm tracking-wider uppercase mb-4 text-cyan-400">
+                  Navigasi
+                </h4>
+                <ul className="space-y-2.5 text-xs text-neutral-400 font-medium">
+                  <li>
+                    <a href="#hero" onClick={(e) => handleNavClick(e, 'hero')} className="hover:text-cyan-300 transition-colors">
+                      Beranda
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#features" onClick={(e) => handleNavClick(e, 'features')} className="hover:text-cyan-300 transition-colors">
+                      Fasilitas Premium
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#pricing" onClick={(e) => handleNavClick(e, 'pricing')} className="hover:text-cyan-300 transition-colors">
+                      Paket Harga
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#contact" onClick={(e) => handleNavClick(e, 'contact')} className="hover:text-cyan-300 transition-colors">
+                      Lokasi Cabang
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Col 4: Layanan & Fitur */}
+              <div>
+                <h4 className="text-white font-bold text-sm tracking-wider uppercase mb-4 text-cyan-400">
+                  Layanan & Zone
+                </h4>
+                <ul className="space-y-2.5 text-xs text-neutral-400 font-medium">
+                  <li><span className="hover:text-neutral-300 cursor-default">PC Esports Spec</span></li>
+                  <li><span className="hover:text-neutral-300 cursor-default">Gaming Area</span></li>
+                  <li><span className="hover:text-neutral-300 cursor-default">Member Special Rates</span></li>
+                  <li><span className="hover:text-neutral-300 cursor-default">Snack & Refreshments</span></li>
+                </ul>
+              </div>
+
+              {/* Col 5: Lokasi & Komunitas */}
+              <div>
+                <h4 className="text-white font-bold text-sm tracking-wider uppercase mb-4 text-cyan-400">
+                  Komunitas
+                </h4>
+                <p className="text-xs text-neutral-400 mb-3 leading-relaxed">
+                  Gabung Discord kami untuk booking tempat, info turnamen, dan kawan mabar!
+                </p>
+                <a
+                  href="https://discord.gg/58kmgW4sW8"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#5865F2]/20 hover:bg-[#5865F2] border border-[#5865F2]/40 text-[#5865F2] hover:text-white text-xs font-bold transition-all duration-300"
+                >
+                  <span>Join Discord Community</span>
+                </a>
+              </div>
+
             </div>
 
-            <p className="text-xs text-neutral-500 font-medium">
-              © 2026 Sky Moon Net. All rights reserved.
-            </p>
+            {/* Bottom Bar: Copyright, Socials, & Subtle Dev Credit */}
+            <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
+              
+              {/* Copyright */}
+              <p className="font-medium">
+                © 2026 <span className="text-neutral-300 font-semibold">Sky Moon Net</span>. Level Up Your Game.
+              </p>
 
-            {/* Footer Social Icons */}
-            <div className="flex items-center gap-3">
-              <a 
-                href="https://www.instagram.com/skymoon_net/?hl=id" 
-                target="_blank" 
-                rel="noreferrer" 
-                className="w-10 h-10 rounded-xl bg-white/[0.02] border border-white/[0.05] flex items-center justify-center hover:-translate-y-1 hover:border-pink-500/50 hover:bg-pink-500/10 transition-all duration-300 ease-out overflow-hidden group"
-                title="Instagram"
-              >
-                <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" className="w-4 h-4 object-contain group-hover:scale-110 transition-transform duration-300" />
-              </a>
-              <a 
-                href="https://www.tiktok.com/@skymoon_nett" 
-                target="_blank" 
-                rel="noreferrer" 
-                className="w-10 h-10 rounded-xl bg-white/[0.02] border border-white/[0.05] flex items-center justify-center hover:-translate-y-1 hover:border-cyan-500/50 hover:bg-cyan-500/10 transition-all duration-300 ease-out overflow-hidden group"
-                title="TikTok"
-              >
-                <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok" className="w-4 h-4 object-contain group-hover:scale-110 transition-transform duration-300" />
-              </a>
-              <a 
-                href="https://discord.gg/58kmgW4sW8" 
-                target="_blank" 
-                rel="noreferrer" 
-                className="w-10 h-10 rounded-xl bg-white/[0.02] border border-white/[0.05] flex items-center justify-center hover:-translate-y-1 hover:border-indigo-500/50 hover:bg-indigo-500/10 transition-all duration-300 ease-out overflow-hidden group"
-                title="Discord"
-              >
-                <img src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png" alt="Discord" className="w-4 h-4 object-contain group-hover:scale-110 transition-transform duration-300" />
-              </a>
+              {/* Social Icons */}
+              <div className="flex items-center gap-3">
+                <a 
+                  href="https://www.instagram.com/skymoon_net/?hl=id" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="w-9 h-9 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center hover:-translate-y-1 hover:border-pink-500/50 hover:bg-pink-500/10 transition-all duration-300 group"
+                  title="Instagram"
+                >
+                  <img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" className="w-4 h-4 object-contain group-hover:scale-110 transition-transform" />
+                </a>
+                <a 
+                  href="https://www.tiktok.com/@skymoon_nett" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="w-9 h-9 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center hover:-translate-y-1 hover:border-cyan-500/50 hover:bg-cyan-500/10 transition-all duration-300 group"
+                  title="TikTok"
+                >
+                  <img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" alt="TikTok" className="w-4 h-4 object-contain group-hover:scale-110 transition-transform" />
+                </a>
+                <a 
+                  href="https://discord.gg/58kmgW4sW8" 
+                  target="_blank" 
+                  rel="noreferrer" 
+                  className="w-9 h-9 rounded-xl bg-white/[0.03] border border-white/[0.05] flex items-center justify-center hover:-translate-y-1 hover:border-indigo-500/50 hover:bg-indigo-500/10 transition-all duration-300 group"
+                  title="Discord"
+                >
+                  <img src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png" alt="Discord" className="w-4 h-4 object-contain group-hover:scale-110 transition-transform" />
+                </a>
+              </div>
+
+              {/* Developer Watermark / Credit */}
+              <div className="text-neutral-600 text-[11px] font-medium">
+                Crafted with ❤️ for Gamers
+              </div>
+
             </div>
+
           </div>
         </footer>
 
