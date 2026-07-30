@@ -28,8 +28,8 @@ export default function Home() {
 
     setTimeout(() => {
       setIsLoading(false);
-      window.open('https://discord.gg/58kmgW4sW8', '_blank', 'noopener,noreferrer');
-    }, 800); // Waktu loading disesuaikan agar lebih responsif
+      router.push('/booking');
+    }, 400); // Waktu loading disesuaikan agar lebih responsif
   };
 
   const handleViewPackages = (e?: MouseEvent<HTMLElement>): void => {
