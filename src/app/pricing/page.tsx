@@ -257,7 +257,7 @@ export default function PricingPage() {
             </p>
             
             <a
-              href="https://discord.gg/58kmgW4sW8"
+              href="https://discord.gg/CxDEkExqgP"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-2xl font-bold text-white bg-[#5865F2] hover:bg-[#4752C4] transition-all duration-300 ease-out shadow-[0_15px_30px_-10px_rgba(88,101,242,0.6)] hover:shadow-[0_20px_40px_-10px_rgba(88,101,242,0.8)] hover:-translate-y-1 group"
