@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 export default function BookingRedirectPage() {
   const router = useRouter();
   const [countdown, setCountdown] = useState<number>(3);
-  const discordUrl = 'https://discord.gg/58kmgW4sW8';
+  const discordUrl = 'https://discord.gg/CxDEkExqgP';
 
   useEffect(() => {
     // Timer hitung mundur sebelum otomatis mengarahkan ke Discord
