@@ -2,6 +2,8 @@ import { SpeedInsights } from "@vercel/speed-insights/next"
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import ThemeProvider from "@/components/site/theme-provider";
+import {SiteHeader, SiteFooter} from "@/components/site/site-shell";
 import { Toaster } from "@/components/ui/toaster";
 
 const geistSans = Geist({
@@ -16,11 +18,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Sky Moon Net | Warnet Gaming",
-  description: "",
-  keywords: ["internet caffe","Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "React"],
+  description: "Sky Moon Net, tempat rental PC gaming dan komunitas di Lelateng dan Dauhwaru, Jembrana, Bali. Lihat fasilitas, paket harga, lokasi, dan booking melalui Discord.",
+  keywords: ["Sky Moon Net", "warnet Jembrana", "PC gaming Negara", "warnet Lelateng", "warnet Dauhwaru"],
   authors: [{ name: "Moon Team" }],
   icons: {
-    icon: "/LOGO.png",
+    icon: "/media/favicon.png",
   },
 };
 
@@ -30,12 +32,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
-        <Toaster />
+        <ThemeProvider><a className="skip-link" href="#main-content">Lewati ke konten</a><SiteHeader />{children}<SiteFooter /><Toaster /></ThemeProvider>
         <SpeedInsights />
       </body>
     </html>
