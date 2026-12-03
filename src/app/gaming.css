@@ -11,3 +11,6 @@ html[data-motion=paused] *,html[data-motion=paused] *:before,html[data-motion=pa
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}[data-revealed=false]{opacity:1;transform:none}.arena-stage{transform:none!important}html{scroll-behavior:auto}}
 
 .arena-dialog:has(.hero-instagram-player){width:min(500px,calc(100% - 24px))}.hero-instagram-player{width:100%;height:min(650px,68dvh);border:0;display:block;background:#fff}.arena-dialog>p .text-link{font-size:inherit}.arena-dialog:has(.hero-instagram-player) .arena-dialog-header h2{font-size:26px}
+
+.arena-stage[data-sector="dauhwaru"]>img{filter:saturate(.9) contrast(1.04) brightness(.95);object-position:65% center}
+.instagram-native-grid{align-items:start}.instagram-native-card{min-width:0;align-self:start;overflow:hidden;background:#fff}.instagram-native-card .instagram-media{min-width:0!important;max-width:100%!important;width:100%!important;margin:0!important;border:0!important;box-shadow:none!important;border-radius:0!important}.instagram-native-card blockquote{min-height:180px;padding:20px;color:#172b43;font-size:14px}.instagram-native-card .instagram-fallback{background:var(--sm-surface)}

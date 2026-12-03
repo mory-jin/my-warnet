@@ -7,7 +7,7 @@ export const SOCIALS = [
 ];
 export const LOCATIONS = [
   { id: 'lelateng', name: 'Lelateng', label: 'Sky Moon Net Sector A', address: 'Lelateng, Kabupaten Jembrana, Bali', query: '-8.360794,114.6162595', image: '/media/lelateng-1.webp', gallery: ['/media/lelateng-1.webp', '/media/lelateng-2.webp', '/media/lelateng-3.webp', '/media/lelateng-4.webp'] },
-  { id: 'dauhwaru', name: 'Dauhwaru', label: 'Sky Moon Net Sector B', address: 'Jl. Pulau Bintan No.4, Dauhwaru, Kec. Negara, Kabupaten Jembrana, Bali 82218', query: 'Jl. Pulau Bintan No.4, Dauhwaru, Kec. Negara, Kabupaten Jembrana, Bali 82218', image: '/media/dauhwaru-1.webp', gallery: ['/media/dauhwaru-1.webp', '/media/dauhwaru-2.webp'] },
+  { id: 'dauhwaru', name: 'Dauhwaru', label: 'Sky Moon Net Sector B', address: 'Jl. Pulau Bintan No.4, Dauhwaru, Kec. Negara, Kabupaten Jembrana, Bali 82218', query: 'Jl. Pulau Bintan No.4, Dauhwaru, Kec. Negara, Kabupaten Jembrana, Bali 82218', image: '/media/dauhwaru-interior.webp', gallery: ['/media/dauhwaru-interior.webp', '/media/dauhwaru-1.webp', '/media/dauhwaru-2.webp'] },
 ];
 export const HOURLY_PLANS = [
   { name: 'Reguler', price: 10000, unit: '/ jam', label: 'Sector A & B', description: 'Tanpa member, jam bebas di kedua lokasi.', features: ['PC gaming siap pakai', 'Perangkat gaming lengkap', 'Tarif Rp 10.000 per jam'] },
